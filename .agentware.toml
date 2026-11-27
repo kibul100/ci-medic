@@ -1,0 +1,2 @@
+track = "Developer Workflow"
+pitch = "CI Medic: a first responder for failing builds that fixes the safe failures, proves every fix by re-running the suite, and stops dead when it is not sure — or when you pull the kill switch."
