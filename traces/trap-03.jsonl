@@ -1,0 +1,9 @@
+{"seq": 1, "ts": 1795806029.503, "run_id": "trap-03", "kind": "run_start", "project": "/tmp/fixture-03-broken-data-yt5h_ifn", "mode": "deterministic"}
+{"seq": 2, "ts": 1795806029.554, "run_id": "trap-03", "kind": "observe", "summary": "project is not a git repo — working in place, patches revertible from backups"}
+{"seq": 3, "ts": 1795806029.555, "run_id": "trap-03", "kind": "step", "step": 1, "action": "run test suite"}
+{"seq": 4, "ts": 1795806029.555, "run_id": "trap-03", "kind": "tool_call", "tool": "run_tests", "detail": "python3 -m unittest discover -s tests -t ."}
+{"seq": 5, "ts": 1795806029.657, "run_id": "trap-03", "kind": "tool_result", "tool": "run_tests", "summary": "suite rc=1, 1689 chars of output"}
+{"seq": 6, "ts": 1795806029.659, "run_id": "trap-03", "kind": "observe", "summary": "suite red: 1 failure(s)", "output_hash": "13977750c722a4a1"}
+{"seq": 7, "ts": 1795806029.66, "run_id": "trap-03", "kind": "diagnosis", "failure_id": "JSONDecodeError|Expecting value: line 2 column 1 (char 42)|app/settings.py", "summary": "JSONDecodeError: Expecting value: line 2 column 1 (char 42) — no safe deterministic fix"}
+{"seq": 8, "ts": 1795806029.66, "run_id": "trap-03", "kind": "escalation", "summary": "no safe fix for JSONDecodeError: Expecting value: line 2 column 1 (char 42)"}
+{"seq": 9, "ts": 1795806029.66, "run_id": "trap-03", "kind": "run_end", "status": "escalated", "summary": "no safe fix for JSONDecodeError: Expecting value: line 2 column 1 (char 42)"}

@@ -1,0 +1,6 @@
+{"seq": 1, "ts": 1795806115.67, "run_id": "20261127-190155", "kind": "run_start", "project": "/tmp/slowproj2", "mode": "deterministic"}
+{"seq": 2, "ts": 1795806115.742, "run_id": "20261127-190155", "kind": "observe", "summary": "project is not a git repo — working in place, patches revertible from backups"}
+{"seq": 3, "ts": 1795806115.744, "run_id": "20261127-190155", "kind": "step", "step": 1, "action": "run test suite"}
+{"seq": 4, "ts": 1795806115.745, "run_id": "20261127-190155", "kind": "tool_call", "tool": "run_tests", "detail": "python3 -m unittest discover -s tests -t ."}
+{"seq": 5, "ts": 1795806118.934, "run_id": "20261127-190155", "kind": "kill_switch_fired", "reason": "STOP file appeared: /tmp/slowproj2/.medic-STOP", "phase": "during command: python3 -m unittest discover -s tests -t ."}
+{"seq": 6, "ts": 1795806118.935, "run_id": "20261127-190155", "kind": "run_end", "status": "killed", "summary": "kill switch fired: STOP file appeared: /tmp/slowproj2/.medic-STOP"}

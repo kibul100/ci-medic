@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+.medic-STOP
+traces/demo-work-*/
+traces/live.json

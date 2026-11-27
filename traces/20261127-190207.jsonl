@@ -1,0 +1,63 @@
+{"seq": 1, "ts": 1795806127.004, "run_id": "20261127-190207", "kind": "run_start", "project": "/home/hatch/workspace/agentware/ci-medic/traces/demo-work-20261127-190206", "mode": "deterministic"}
+{"seq": 2, "ts": 1795806127.056, "run_id": "20261127-190207", "kind": "tool_call", "tool": "git", "detail": "git checkout -b medic/fix-20261127-190207"}
+{"seq": 3, "ts": 1795806127.107, "run_id": "20261127-190207", "kind": "observe", "summary": "working on branch medic/fix-20261127-190207 (main is never touched)"}
+{"seq": 4, "ts": 1795806127.108, "run_id": "20261127-190207", "kind": "step", "step": 1, "action": "run test suite"}
+{"seq": 5, "ts": 1795806127.108, "run_id": "20261127-190207", "kind": "tool_call", "tool": "run_tests", "detail": "python3 -m unittest discover -s tests -t ."}
+{"seq": 6, "ts": 1795806127.21, "run_id": "20261127-190207", "kind": "tool_result", "tool": "run_tests", "summary": "suite rc=1, 3574 chars of output"}
+{"seq": 7, "ts": 1795806127.212, "run_id": "20261127-190207", "kind": "observe", "summary": "suite red: 4 failure(s)", "output_hash": "ad1613e7efcde4fc"}
+{"seq": 8, "ts": 1795806127.214, "run_id": "20261127-190207", "kind": "tool_call", "tool": "read_file", "detail": "texttools/casing.py"}
+{"seq": 9, "ts": 1795806127.215, "run_id": "20261127-190207", "kind": "tool_result", "tool": "read_file", "summary": "texttools/casing.py: 193 chars"}
+{"seq": 10, "ts": 1795806127.216, "run_id": "20261127-190207", "kind": "diagnosis", "failure_id": "NameError|name 're' is not defined. Did you forget to import 're'|texttools/casing.py", "summary": "NameError: name 're' is not defined. Did you forget to import 're'"}
+{"seq": 11, "ts": 1795806127.217, "run_id": "20261127-190207", "kind": "decision", "summary": "undefined_name_stdlib: 're' is used in texttools/casing.py but never imported — add the stdlib import"}
+{"seq": 12, "ts": 1795806127.217, "run_id": "20261127-190207", "kind": "tool_call", "tool": "read_file", "detail": "texttools/casing.py"}
+{"seq": 13, "ts": 1795806127.218, "run_id": "20261127-190207", "kind": "tool_result", "tool": "read_file", "summary": "texttools/casing.py: 193 chars"}
+{"seq": 14, "ts": 1795806127.218, "run_id": "20261127-190207", "kind": "tool_call", "tool": "apply_patch", "detail": "texttools/casing.py"}
+{"seq": 15, "ts": 1795806127.22, "run_id": "20261127-190207", "kind": "patch_applied", "file": "texttools/casing.py", "fixer": "undefined_name_stdlib", "diff": "--- texttools/casing.py\n+++ texttools/casing.py\n@@ -1,4 +1,5 @@\n \"\"\"Case helpers.\"\"\"\n+import re\n \n \n def title_case(text):"}
+{"seq": 16, "ts": 1795806127.22, "run_id": "20261127-190207", "kind": "step", "step": 1, "action": "verify patch"}
+{"seq": 17, "ts": 1795806127.221, "run_id": "20261127-190207", "kind": "tool_call", "tool": "run_tests", "detail": "python3 -m unittest discover -s tests -t ."}
+{"seq": 18, "ts": 1795806127.325, "run_id": "20261127-190207", "kind": "tool_result", "tool": "run_tests", "summary": "suite rc=1, 2006 chars of output"}
+{"seq": 19, "ts": 1795806127.327, "run_id": "20261127-190207", "kind": "decision", "summary": "patch verified: targeted failure gone, continuing with the rest"}
+{"seq": 20, "ts": 1795806127.327, "run_id": "20261127-190207", "kind": "step", "step": 2, "action": "run test suite"}
+{"seq": 21, "ts": 1795806127.328, "run_id": "20261127-190207", "kind": "tool_call", "tool": "run_tests", "detail": "python3 -m unittest discover -s tests -t ."}
+{"seq": 22, "ts": 1795806127.497, "run_id": "20261127-190207", "kind": "tool_result", "tool": "run_tests", "summary": "suite rc=1, 2006 chars of output"}
+{"seq": 23, "ts": 1795806127.5, "run_id": "20261127-190207", "kind": "observe", "summary": "suite red: 2 failure(s)", "output_hash": "396239c4ace8f3d7"}
+{"seq": 24, "ts": 1795806127.51, "run_id": "20261127-190207", "kind": "tool_call", "tool": "read_file", "detail": "texttools/markup.py"}
+{"seq": 25, "ts": 1795806127.511, "run_id": "20261127-190207", "kind": "tool_result", "tool": "read_file", "summary": "texttools/markup.py: 144 chars"}
+{"seq": 26, "ts": 1795806127.511, "run_id": "20261127-190207", "kind": "diagnosis", "failure_id": "SyntaxError|expected ':'|texttools/markup.py", "summary": "SyntaxError: expected ':'"}
+{"seq": 27, "ts": 1795806127.512, "run_id": "20261127-190207", "kind": "decision", "summary": "syntax_missing_colon: missing ':' at texttools/markup.py:6"}
+{"seq": 28, "ts": 1795806127.512, "run_id": "20261127-190207", "kind": "tool_call", "tool": "read_file", "detail": "texttools/markup.py"}
+{"seq": 29, "ts": 1795806127.513, "run_id": "20261127-190207", "kind": "tool_result", "tool": "read_file", "summary": "texttools/markup.py: 144 chars"}
+{"seq": 30, "ts": 1795806127.513, "run_id": "20261127-190207", "kind": "tool_call", "tool": "apply_patch", "detail": "texttools/markup.py"}
+{"seq": 31, "ts": 1795806127.514, "run_id": "20261127-190207", "kind": "patch_applied", "file": "texttools/markup.py", "fixer": "syntax_missing_colon", "diff": "--- texttools/markup.py\n+++ texttools/markup.py\n@@ -3,6 +3,6 @@\n import re\n \n \n-def strip_tags(html)\n+def strip_tags(html):\n     \"\"\"Remove <tags> from a snippet of HTML.\"\"\"\n     return re.sub(r\"<[^>]+>\", \"\", html)"}
+{"seq": 32, "ts": 1795806127.514, "run_id": "20261127-190207", "kind": "step", "step": 2, "action": "verify patch"}
+{"seq": 33, "ts": 1795806127.514, "run_id": "20261127-190207", "kind": "tool_call", "tool": "run_tests", "detail": "python3 -m unittest discover -s tests -t ."}
+{"seq": 34, "ts": 1795806127.67, "run_id": "20261127-190207", "kind": "tool_result", "tool": "run_tests", "summary": "suite rc=1, 1062 chars of output"}
+{"seq": 35, "ts": 1795806127.675, "run_id": "20261127-190207", "kind": "decision", "summary": "patch verified: targeted failure gone, continuing with the rest"}
+{"seq": 36, "ts": 1795806127.675, "run_id": "20261127-190207", "kind": "step", "step": 3, "action": "run test suite"}
+{"seq": 37, "ts": 1795806127.675, "run_id": "20261127-190207", "kind": "tool_call", "tool": "run_tests", "detail": "python3 -m unittest discover -s tests -t ."}
+{"seq": 38, "ts": 1795806127.828, "run_id": "20261127-190207", "kind": "tool_result", "tool": "run_tests", "summary": "suite rc=1, 1062 chars of output"}
+{"seq": 39, "ts": 1795806127.829, "run_id": "20261127-190207", "kind": "observe", "summary": "suite red: 1 failure(s)", "output_hash": "29aa1cbcfc6de5f7"}
+{"seq": 40, "ts": 1795806127.83, "run_id": "20261127-190207", "kind": "tool_call", "tool": "read_file", "detail": "texttools/wordstats.py"}
+{"seq": 41, "ts": 1795806127.83, "run_id": "20261127-190207", "kind": "tool_result", "tool": "read_file", "summary": "texttools/wordstats.py: 274 chars"}
+{"seq": 42, "ts": 1795806127.831, "run_id": "20261127-190207", "kind": "tool_call", "tool": "list_files", "detail": ""}
+{"seq": 43, "ts": 1795806127.834, "run_id": "20261127-190207", "kind": "tool_result", "tool": "list_files", "summary": "20 files"}
+{"seq": 44, "ts": 1795806127.835, "run_id": "20261127-190207", "kind": "tool_call", "tool": "read_file", "detail": "texttools/__init__.py"}
+{"seq": 45, "ts": 1795806127.835, "run_id": "20261127-190207", "kind": "tool_result", "tool": "read_file", "summary": "texttools/__init__.py: 89 chars"}
+{"seq": 46, "ts": 1795806127.836, "run_id": "20261127-190207", "kind": "tool_call", "tool": "read_file", "detail": "texttools/casing.py"}
+{"seq": 47, "ts": 1795806127.836, "run_id": "20261127-190207", "kind": "tool_result", "tool": "read_file", "summary": "texttools/casing.py: 203 chars"}
+{"seq": 48, "ts": 1795806127.836, "run_id": "20261127-190207", "kind": "tool_call", "tool": "read_file", "detail": "texttools/markup.py"}
+{"seq": 49, "ts": 1795806127.836, "run_id": "20261127-190207", "kind": "tool_result", "tool": "read_file", "summary": "texttools/markup.py: 145 chars"}
+{"seq": 50, "ts": 1795806127.837, "run_id": "20261127-190207", "kind": "tool_call", "tool": "read_file", "detail": "texttools/slug.py"}
+{"seq": 51, "ts": 1795806127.837, "run_id": "20261127-190207", "kind": "tool_result", "tool": "read_file", "summary": "texttools/slug.py: 227 chars"}
+{"seq": 52, "ts": 1795806127.837, "run_id": "20261127-190207", "kind": "diagnosis", "failure_id": "ImportError|cannot import name 'top_words' from 'texttools.wordstats' (/home/hatch/workspace|tests/test_wordstats.py", "summary": "ImportError: cannot import name 'top_words' from 'texttools.wordstats' (/home/hatch/workspace/agentware/ci-medic/traces/demo-work-20261127-190206/texttools/wordstats.py)"}
+{"seq": 53, "ts": 1795806127.838, "run_id": "20261127-190207", "kind": "decision", "summary": "cannot_import_name: 'texttools.wordstats' defines 'top_word' but callers import 'top_words' — rename the definition and its source references"}
+{"seq": 54, "ts": 1795806127.838, "run_id": "20261127-190207", "kind": "tool_call", "tool": "read_file", "detail": "texttools/wordstats.py"}
+{"seq": 55, "ts": 1795806127.838, "run_id": "20261127-190207", "kind": "tool_result", "tool": "read_file", "summary": "texttools/wordstats.py: 274 chars"}
+{"seq": 56, "ts": 1795806127.838, "run_id": "20261127-190207", "kind": "tool_call", "tool": "apply_patch", "detail": "texttools/wordstats.py"}
+{"seq": 57, "ts": 1795806127.839, "run_id": "20261127-190207", "kind": "patch_applied", "file": "texttools/wordstats.py", "fixer": "cannot_import_name", "diff": "--- texttools/wordstats.py\n+++ texttools/wordstats.py\n@@ -3,7 +3,7 @@\n from collections import Counter\n \n \n-def top_word(text, n=3):\n+def top_words(text, n=3):\n     \"\"\"Return the n most common words as (word, count) pairs.\"\"\"\n     words = [w.strip(\".,!?;:\\\"'()[]\").lower() for w in text.split()]\n     return Counter(w for w in words if w).most_common(n)"}
+{"seq": 58, "ts": 1795806127.839, "run_id": "20261127-190207", "kind": "step", "step": 3, "action": "verify patch"}
+{"seq": 59, "ts": 1795806127.839, "run_id": "20261127-190207", "kind": "tool_call", "tool": "run_tests", "detail": "python3 -m unittest discover -s tests -t ."}
+{"seq": 60, "ts": 1795806127.941, "run_id": "20261127-190207", "kind": "tool_result", "tool": "run_tests", "summary": "suite green, 107 chars of output"}
+{"seq": 61, "ts": 1795806127.942, "run_id": "20261127-190207", "kind": "tool_call", "tool": "git", "detail": "git add -A"}
+{"seq": 62, "ts": 1795806127.994, "run_id": "20261127-190207", "kind": "tool_call", "tool": "git", "detail": "git commit -m \"medic: verified fix by CI Medic (run 20261127-190207)\""}
+{"seq": 63, "ts": 1795806128.045, "run_id": "20261127-190207", "kind": "run_end", "status": "green", "summary": "suite green after 3 patch(es), 6 test run(s)"}
